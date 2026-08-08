@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Floating Tabs</title>
+  <style>
+    .folder-tab {
+      display: inline-block;
+      padding: 12px 20px;
+      margin: 8px;
+      background-color: #87ceeb; /* light blue */
+      border-radius: 6px;
+      cursor: pointer;
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    /* Floating state */
+    .folder-tab.float {
+      transform: translateY(-20px) scale(1.1);
+      box-shadow: 0 12px 20px rgba(0,0,0,0.3);
+    }
+  </style>
+</head>
+<body>
+  <div class="folder-tab" onclick="toggleFloat(this)">Blue Tab</div>
+  <div class="folder-tab" style="background-color:pink;" onclick="toggleFloat(this)">Pink Tab</div>
+  <div class="folder-tab" style="background-color:tan;" onclick="toggleFloat(this)">Tan Tab</div>
+  <div class="folder-tab" style="background-color:white;" onclick="toggleFloat(this)">White Tab</div>
+
+  <script>
+    function toggleFloat(element) {
+      element.classList.toggle("float");
+    }
+  </script>
+</body>
+</html>
+function toggleFloat(element) {
+  element.classList.toggle("float");
+  setTimeout(() => {
+    window.open("https://www.canva.com/your-site-link", "_blank");
+  }, 500); // delay so animation plays first
+}
